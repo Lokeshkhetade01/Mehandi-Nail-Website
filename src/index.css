@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Palette — "Henna & Hue": warm ivory ground, deep wine henna accent, antique gold trim */
+  --color-ivory: #fbf7f1;
+  --color-ivory-soft: #f3ece1;
+  --color-cream: #efe6d6;
+  --color-charcoal: #211a17;
+  --color-charcoal-soft: #362b26;
+  --color-henna: #6e1e28;
+  --color-henna-dark: #4a141c;
+  --color-henna-light: #8f3240;
+  --color-gold: #c9a24b;
+  --color-gold-soft: #e4cd94;
+  --color-gold-line: #d9bd83;
+
+  --font-display: "Playfair Display", "Georgia", serif;
+  --font-body: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-utility: "Space Grotesk", ui-monospace, monospace;
+
+  --animate-draw: draw 2.4s ease forwards;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-fade-up: fadeUp 0.8s ease forwards;
+  --animate-shimmer: shimmer 2.5s linear infinite;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.font-utility {
+  font-family: var(--font-utility);
+  letter-spacing: 0.08em;
+}
+
+/* Hide scrollbar utility (used for admin sidebar) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Thin gold-tinted scrollbar for main content areas */
+.styled-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+.styled-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.styled-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--color-gold-line);
+  border-radius: 999px;
+}
+
+/* Focus visibility for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Dark mode variables for admin panel (class-based) */
+.dark {
+  color-scheme: dark;
+}
